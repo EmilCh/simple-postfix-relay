@@ -23,4 +23,9 @@ echo "*:  nobody" > /etc/postfix/aliases
 
 newaliases
 
+
+postconf -e "smtpd_milters=inet:localhost:11332"
+postconf -e "non_smtpd_milters=inet:localhost:11332"
+
+rspamd -u nobody -f &
 /usr/sbin/postfix start-fg
