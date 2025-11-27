@@ -1,0 +1,8 @@
+services:
+  postfix:
+    build: postfix
+    image: registry.cheriches.eu/simple-postfix:ms${TAG}
+    environment:
+      - SMTP_HOSTNAME_DOMAIN=example.com
+      - SMTP_MYNETWORKS=127.0.0.0/8,172.18.0.0/24
+      - SMTP_SENDER_CHECKS=172.18.0.0/24
